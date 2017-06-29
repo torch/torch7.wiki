@@ -289,7 +289,7 @@ PortableGit or Git for Windows are some possible options. Cmder seems to come wi
 
 #### CMake
 
-Install CMake as usual, then make sure that you have it's executable in your PATH.
+Install the Windows version of CMake as usual, then make sure that you have it's executable in your PATH.
 
 
 #### MSYS2
