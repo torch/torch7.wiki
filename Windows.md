@@ -253,9 +253,7 @@ In Cmder's VS2015 task:
 
 #### Other packages
 
-_Note_: Tested only with a 32-bit build.
-
-The following packages seem to at least compile/install just fine via luarocks (`luarocks install <packagename>`):
+The following packages seem to at least compile/install just fine via luarocks, for both 32- and 64-bit builds (`luarocks install <packagename>`):
 
 > luafilesystem, inspect, image, nnx, optim, gnuplot
 
