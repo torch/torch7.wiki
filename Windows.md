@@ -210,8 +210,13 @@ Now you should be able to install the nn package. Again in Cmder's VS2015:
 
     luarocks install nn
 
-_Note_: At least for me, every compilation unit gives the following kind of warning: `warning C4273: 'THNN_FloatLogSigmoid_updateGradInput': inconsistent dll linkage.`
-Any ideas what this is about and how to avoid it?
+At the moment, the head version of nn does not seem to compile on Windows, at least when using the pinned version of torch (7bbe1791, see above). Commit 1b95f7ee seems to be the last working one. If you get compilation errors, try this instead:
+
+    luarocks download nn
+    git clone git://github.com/torch/nn.git
+    cd nn
+    git checkout 1b95f7ee3cbf71c4ec5a4869c9a61b74c5306837
+    luarocks make ..\nn-scm-1.rockspec
 
 Now test it by launching Cmder's Torch task and typing:
 
@@ -263,12 +268,12 @@ The dataset and ipc packages fail non-trivially, due to pthreads dependency.
 
 The preceding process always installs the most recent version of everything. Just in case that something has changed since writing this and broke something, here are the versions that were used and are known to work:
 
-> https://github.com/torch/luajit-rocks/commit/4eb4c5b6c6cf94badadebc8d5c39a1d470950036
-https://github.com/torch/torch7/commit/7c740d5e8ec7fc10edbc3a75f2667e481eb47180
-https://github.com/torch/paths/commit/68d579a2d3b1b0bb03a11637632e6e699b14ad80
+> https://github.com/torch/luajit-rocks/commit/2c7496b905f6f972673effda4884766433b7583b
+https://github.com/torch/torch7/commit/7bbe17917ea560facdc652520e5ea01692e460d3
+https://github.com/torch/paths/commit/4ebe222ba12589fb9d86c1d3895d7f509df77b6a
 https://github.com/torch/cwrap/commit/dbd0a623dc4dfb4b8169d5aecc6dd9aec2f22792
-https://github.com/facebook/luaffifb/commit/d1c9712bfaaa73f9bc064227f120320e97fff517
-https://github.com/torch/nn/commit/07d3bdd496be72dd132eb70eab96478b96547ffe
+https://github.com/facebook/luaffifb/commit/610ce4dc6de318c8f0eb027f052be081349097be
+https://github.com/torch/nn/commit/1b95f7ee3cbf71c4ec5a4869c9a61b74c5306837
 
 
 Source: https://groups.google.com/d/topic/torch7/iQpNfJB_oy0/discussion
@@ -341,7 +346,7 @@ or use an alternative like [Cmder](#cmder).
 
 Following the instructions at <http://icl.cs.utk.edu/lapack-for-windows/lapack/#build> (loosely). Note that using the GNUtoMS option requires that you have Visual Studio installed.
 
-Download and unzip <http://www.netlib.org/lapack/lapack-3.6.1.tgz> (or newer). Note that the site provides a prebuilt version too, but it might be slower on your machine (also, for me, VS recognized the prebuilt 64-bit lib as 32-bit).
+Download and unzip <http://www.netlib.org/lapack/lapack-3.7.1.tgz> (or newer). Note that the site provides a prebuilt version too, but it might be slower on your machine (also, for me, VS recognized the prebuilt 64-bit lib as 32-bit).
 
 If you are building 64-bit libraries, then open the [MSYS2](#msys2) MinGW-w64 Win64 Shell. For 32-bit libraries, open the [MSYS2](#msys2) MinGW-w64 Win32 Shell. Make sure that the command prompt indicates the correct toolchain, either `MINGW64` or `MINGW32`. Cd into the extracted package, then:
 
