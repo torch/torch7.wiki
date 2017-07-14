@@ -38,6 +38,7 @@ torch equivalents of numpy functions
 | np.fromstring | ???
 | np.loadtxt | ???
 | np.concatenate | torch.cat
+| np.multiply | torch.cmul
 
 #### Numerical Ranges
 | Numpy            | Torch |
@@ -86,6 +87,7 @@ torch equivalents of numpy functions
 | x[:,0]  | x[{{},1}]
 | np.put  | ????
 | x.repeat | x:repeatTensor
+| x.fill | x:fill
 | np.choose | ???
 | np.sort | sorted, indices = torch.sort(x, [dim])
 | np.argsort | sorted, indices = torch.sort(x, [dim])
@@ -106,6 +108,7 @@ torch equivalents of numpy functions
 | ndarray.mean | torch.mean
 | ndarray.std | torch.std
 | ndarray.prod | torch.prod
+| ndarray.dot | torch.mm
 | ndarray.cumprod | torch.cumprod
 | ndarray.all | ???
 | ndarray.any | ???
