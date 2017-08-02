@@ -118,6 +118,8 @@ We will install from the main Torch repo while following [diz-vara's build instr
 
 Choose a directory into which you want to install LuaJIT, LuaRocks and Torch. In the following, it shall be X:\torch\install. (The installation process will install stuff also into ..\share, so an additional directory level helps to keep things clean.) Now, add the directory you chose to your PATH, while making sure that it comes _before_ CMake's bin directory.
 
+If you want a bit cleaner directory structure, then apply the "LUAJIT-ROCKS PATCH" from [this commit message](https://github.com/hiili/WindowsTorch/commit/d689e2bf351468f94bdd2d5712b5df20f4a37863) after cloning the repository and drop the `/install` part from the install prefixes below.
+
 Start Cmder and make sure that the correct VS2015 task is active (see above). Cd into some temporary directory, then:
 
     git clone https://github.com/torch/luajit-rocks.git
@@ -135,6 +137,12 @@ Set the following environment variables: (these have been modified a bit from di
     set LUA_CPATH=X:/torch/install/?.DLL;X:/torch/install/LIB/?.DLL;?.DLL
     set LUA_DEV=X:/torch/install
     set LUA_PATH=;;X:/torch/install/?;X:/torch/install/?.lua;X:/torch/install/lua/?;X:/torch/install/lua/?.lua;X:/torch/install/lua/?/init.lua
+
+If you applied the patch mentioned above, then instead use this:
+
+    set LUA_CPATH=X:/torch/bin/?.dll;;
+    set LUA_DEV=X:/torch
+    set LUA_PATH=X:/torch/lua/?;X:/torch/lua/?.lua;X:/torch/lua/?/init.lua;;
 
 Test LuaJIT: Completely restart Cmder, then open the Torch task (eg, via the down arrow next to the green plus sign at lower right corner). Try writing some Lua to make sure that the REPL works.
 
