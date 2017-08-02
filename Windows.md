@@ -64,6 +64,7 @@ You can use VirtualBox or some other virtualization software to set up Ubuntu an
 There are some community-built Windows binaries available at least here:
 - [Add support for compilation on Windows using mingw32](https://github.com/torch/torch7/pull/287#issuecomment-240965177)
 - [Using cutorch and cunn on windows](https://groups.google.com/d/msg/torch7/A5XUU4u9Tjw/85D19tzkR7AJ)
+- [64-bit and 32-bit binary builds of Torch and several other packages](https://github.com/torch/torch7/pull/287#issuecomment-318405946)
 
 **Note**: These are _not_ official builds and they are not verified in any way by the Torch maintainers. Use at your own risk!
 
