@@ -77,7 +77,7 @@ torch equivalents of numpy functions
 | x.resize | x:resize
 | ?        | x:resizeAs
 | x.transpose | x:transpose()
-| x.flatten   | x:view(x:nElement())
+| x.flatten   | x:view(x:nelement())
 | x.squeeze   | x:squeeze
 
 #### Item selection and manipulation
