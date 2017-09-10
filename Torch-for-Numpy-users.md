@@ -62,7 +62,7 @@ torch equivalents of numpy functions
 | x.strides | x:stride()
 | x.ndim | x:dim()
 | x.data | x:data()
-| x.size | x:nElement()
+| x.size | x:nelement()
 | x.size == y.size | x:isSameSizeAs(y)
 | x.dtype | x:type()
 
