@@ -62,7 +62,7 @@ torch equivalents of numpy functions
 | x.strides | x:stride()
 | x.ndim | x:dim()
 | x.data | x:data()
-| x.size | x:nelement()
+| x.size | x:nElement()
 | x.size == y.size | x:isSameSizeAs(y)
 | x.dtype | x:type()
 
@@ -77,7 +77,7 @@ torch equivalents of numpy functions
 | x.resize | x:resize
 | ?        | x:resizeAs
 | x.transpose | x:transpose()
-| x.flatten   | x:view(x:nelement())
+| x.flatten   | x:view(x:nElement())
 | x.squeeze   | x:squeeze
 
 #### Item selection and manipulation
