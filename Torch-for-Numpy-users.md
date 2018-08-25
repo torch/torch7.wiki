@@ -100,7 +100,7 @@ torch equivalents of numpy functions
 | ndarray.argmin | mins, indices = torch.min(x, [dim])
 | ndarray.max | maxs, indices = torch.max(x, [dim])
 | ndarray.argmax | maxs, indices = torch.max(x, [dim])
-| ndarray.clip | 
+| ndarray.clip |  torch.clamp
 | ndarray.round | 
 | ndarray.trace | torch.trace
 | ndarray.sum | torch.sum
